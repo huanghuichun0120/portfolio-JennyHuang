@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jenny Huang | Senior Graphic & Packaging Designer</title>
+    <!-- Google Fonts: 襯托印刷職人質感 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ================= 職人日系留白基調 ================= */
+        :root {
+            --bg-color: #F9F8F6;       /* 和紙暖白 */
+            --text-main: #1A1A1A;      /* 墨黑 */
+            --text-sub: #666666;       /* 灰墨 */
+            --accent-gold: #C5A059;    /* 燙金雅緻黃 */
+            --border-color: #E2E0D9;   /* 細微導線灰 */
+            --font-serif: 'Noto Serif TC', serif;
+            --font-sans: 'Poppins', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-serif);
+            line-height: 1.8;
+            letter-spacing: 0.05em;
+        }
+
+        /* 導覽列 */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            background: rgba(249, 248, 246, 0.9);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 100;
+            padding: 1.2rem 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo { font-size: 1.2rem; font-weight: 700; letter-spacing: 0.1em; color: var(--text-main); text-decoration: none; }
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--text-sub); font-size: 0.9rem; font-family: var(--font-sans); transition: 0.3s; }
+        .nav-links a:hover { color: var(--accent-gold); }
+
+        /* 版面結構 */
+        section { padding: 6rem 8% 4rem; max-width: 1200px; margin: 0 auto; }
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title::after {
+            content: ''; position: absolute; bottom: -8px; left: 0;
+            width: 40px; height: 1px; background-color: var(--accent-gold);
+        }
+
+        /* 首頁 Banner */
+        #hero {
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-top: 8rem;
+        }
+        .hero-subtitle { font-family: var(--font-sans); color: var(--accent-gold); font-size: 1rem; letter-spacing: 0.2em; margin-bottom: 1rem; }
+        .hero-title { font-size: 3rem; font-weight: 700; line-height: 1.4; margin-bottom: 1.5rem; }
+        .hero-desc { font-size: 1.1rem; color: var(--text-sub); max-width: 600px; margin-bottom: 2.5rem; }
+
+        /* 個人介紹 */
+        .about-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 4rem; align-items: center; }
+        .about-avatar img { width: 100%; border-radius: 2px; filter: grayscale(20%); }
+        .about-text p { margin-bottom: 1.2rem; color: var(--text-sub); text-align: justify; }
+
+        /* 技能頁 */
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+        .skill-card {
+            border: 1px solid var(--border-color);
+            padding: 2rem;
+            background: #FFFFFF;
+            transition: 0.3s;
+        }
+        .skill-card:hover { border-color: var(--accent-gold); transform: translateY(-3px); }
+        .skill-card h3 { font-size: 1.1rem; margin-bottom: 1rem; color: var(--text-main); }
+        .skill-card ul { list-style: none; color: var(--text-sub); font-size: 0.95rem; }
+        .skill-card li { margin-bottom: 0.5rem; position: relative; padding-left: 1.2rem; }
+        .skill-card li::before { content: "•"; color: var(--accent-gold); position: absolute; left: 0; }
+
+        /* 作品分類頁籤 */
+        .filter-buttons { display: flex; gap: 1.5rem; margin-bottom: 2.5rem; }
+        .filter-btn {
+            background: none; border: none; font-family: var(--font-sans);
+            font-size: 0.95rem; color: var(--text-sub); cursor: pointer; padding-bottom: 4px;
+            transition: 0.3s;
+        }
+        .filter-btn.active { color: var(--text-main); border-bottom: 2px solid var(--accent-gold); font-weight: 500; }
+
+        /* 作品分類區塊（切換顯示） */
+        .category-content { display: none; }
+        .category-content.active { display: block; }
+
+        /* 分類次標題 */
+        .category-header {
+            margin-bottom: 2rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px dashed var(--border-color);
+        }
+        .category-header h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        /* 橫式大合圖 (W1000 x H600 比例: 5/3) */
+        .banner-item {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            background: #EAE8E3;
+            width: 100%;
+            aspect-ratio: 5 / 3;
+            margin-bottom: 2.5rem;
+            border: 1px solid var(--border-color);
+        }
+        .banner-item img { width: 100%; height: 100%; object-fit: cover; transition: 0.3s; }
+
+        /* 單品圖網格 */
+        .single-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+        .single-item {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            background: #EAE8E3;
+            aspect-ratio: 1 / 1;
+            border: 1px solid var(--border-color);
+        }
+        .single-item img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+            transition: transform 0.3s ease; 
+        }
+
+        /* 點擊放大查看器 Lightbox Modal */
+        .lightbox-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            cursor: zoom-out;
+        }
+        .lightbox-modal img {
+            max-width: 90%;
+            max-height: 90vh;
+            object-fit: contain;
+            transform: scale(1.2); /* 放大 120% 效果 */
+            transition: transform 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        /* 聯絡方式與 QR Code */
+        .contact-container { display: grid; grid-template-columns: 2fr 1fr; gap: 4rem; }
+        .contact-info p { margin-bottom: 1rem; color: var(--text-sub); }
+        .qr-code-box {
+            border: 1px dashed var(--border-color);
+            padding: 1.5rem; text-align: center; background: #FFF;
+        }
+        .qr-code-box img { width: 140px; height: 140px; margin-bottom: 0.5rem; }
+
+        /* 手機版排版優化 (RWD) */
+        @media (max-width: 768px) {
+            nav { padding: 1rem 5%; }
+            .nav-links { display: none; }
+            section { padding: 4rem 5% 2rem; }
+            .hero-title { font-size: 2rem; }
+            .about-grid, .contact-container { grid-template-columns: 1fr; gap: 2rem; }
+            .single-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 1rem; }
+            .filter-buttons { flex-wrap: wrap; gap: 1rem; }
+            .lightbox-modal img { transform: scale(1.1); } /* 手機板微調放大比例避免溢出 */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 導覽列 -->
+    <nav>
+        <a href="#" class="logo">JENNY HUANG</a>
+        <ul class="nav-links">
+            <li><a href="#about">關於我</a></li>
+            <li><a href="#skills">專業技能</a></li>
+            <li><a href="#portfolio">作品展示</a></li>
+            <li><a href="#contact">聯絡方式</a></li>
+        </ul>
+    </nav>
+
+    <!-- 首頁 Hero -->
+    <section id="hero">
+        <p class="hero-subtitle">GRAPHIC & PACKAGING DESIGNER</p>
+        <h1 class="hero-title">印刷工藝淬鍊<br>打造富含溫度的視覺與包裝</h1>
+        <p class="hero-desc">專注於平面視覺、包裝結構與材質工藝。以簡約留白語彙，為品牌賦予細緻且深邃的視覺價值。</p>
+    </section>
+
+    <!-- 個人介紹 -->
+    <section id="about">
+        <h2 class="section-title">個人介紹</h2>
+        <div class="about-grid">
+            <div class="about-avatar">
+                <!-- =================================================== -->
+                <!-- 【圖片鏈結 1】個人形象照 (建議尺寸: 400x500) -->
+                <!-- =================================================== -->
+                <img src="images/jennyhuang1.jpg" alt="Jenny Huang">
+            </div>
+            <div class="about-text">
+                <p>我是 Jenny Huang，擁有 21 年深入印刷產業第一線的實務經驗。從傳統印前製程、紙材選用、特殊加工（燙金、壓凹凸、局部UV）到複雜包裝結構開發，皆能精準掌控。</p>
+                <p>深刻理解「好的設計不僅需要動人的視覺，更需完美的落地實現」。擅長整合設計美學與生產成本，為企業與品牌建立具備市場競爭力與高質感質地的包裝視覺系統。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 技能頁 -->
+    <section id="skills">
+        <h2 class="section-title">專業技能</h2>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <h3>包裝結構與視覺設計</h3>
+                <ul>
+                    <li>禮盒與紙盒結構開發</li>
+                    <li>材質匹配與印後加工規劃</li>
+                    <li>3D 效果模擬與打樣監督</li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <h3>平面與品牌視覺管理</h3>
+                <ul>
+                    <li>品牌識別系統 (VI) 規範</li>
+                    <li>商業型錄與書籍裝幀</li>
+                    <li>大型展覽與印刷文宣設計</li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <h3>印刷與製程技術掌控</h3>
+                <ul>
+                    <li>印前完稿分色與色彩管理</li>
+                    <li>印刷廠現場看色與品質控管</li>
+                    <li>兼具美感與商業價值的設計</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 作品分類與展示區 -->
+    <section id="portfolio">
+        <h2 class="section-title">精選作品</h2>
+        
+        <!-- 分類切換按鈕 -->
+        <div class="filter-buttons">
+            <button class="filter-btn active" onclick="switchCategory('packaging', this)">包裝設計</button>
+            <button class="filter-btn" onclick="switchCategory('graphic', this)">平面設計</button>
+            <button class="filter-btn" onclick="switchCategory('exhibition', this)">展板設計</button>
+        </div>
+
+        <!-- ==================================================================================== -->
+        <!-- 分類 1：包裝設計 -->
+        <!-- ==================================================================================== -->
+        <div id="cat-packaging" class="category-content active">
+            <!-- 【圖片鏈結 2】包裝設計 - 橫式大合圖 (建議尺寸: 1000x600) -->
+            <div class="banner-item" onclick="zoomImage(this)">
+                <img src="images/包裝大合圖.jpg" alt="包裝大合圖">
+            </div>
+
+            <div class="category-header">
+                <h3>單品展示</h3>
+            </div>
+            <div class="single-grid">
+                <!-- 【圖片鏈結 3】包裝單品 1 (建議尺寸: 300x300) -->
+                <div class="single-item" onclick="zoomImage(this)">
+                    <img src="images/包裝設計_包裝1.jpg" alt="包裝單品 1">
+                </div>
+                <!-- 【圖片鏈結 4】包裝單品 2 (建議尺寸: 300x300) -->
+                <div class="single-item" onclick="zoomImage(this)">
+                    <img src="images/包裝設計_包裝2.jpg" alt="包裝單品 2">
+                </div>
+                <!-- 【圖片鏈結 5】包裝單品 3 (建議尺寸: 300x300) -->
+                <div class="single-item" onclick="zoomImage(this)">
+                    <img src="images/包裝設計_包裝3.jpg" alt="包裝單品 3">
+                </div>
+                <!-- 【圖片鏈結 5】包裝單品 4 (建議尺寸: 300x300) -->
+                <div class="single-item" onclick="zoomImage(this)">
+                    <img src="images/包裝設計_包裝4.jpg" alt="包裝單品 4">
+               </div>
+               <!-- 【圖片鏈結 5】包裝單品 5 (建議尺寸: 300x300) -->
+                <div class="single-item" onclick="zoomImage(this)">
+                    <img src="images/包裝設計_包裝5.jpg" alt="包裝單品 5">
+                     </div>
+               <!-- 【圖片鏈結 5】包裝單品 6 (建議尺寸: 300x300) -->
+                <div class="single-item" onclick="zoomImage(this)">
+                    <img src="images/包裝設計_包裝6.jpg" alt="包裝單品 6">
+                     </div>
+               <!-- 【圖片鏈結 5】包裝單品 7 (建議尺寸: 300x300) -->
+                <div class="single-item" onclick="zoomImage(this)">
+                    <img src="images/包裝設計_包裝7.jpg" alt="包裝單品 7">
+                     </div>
+               <!-- 【圖片鏈結 5】包裝單品 8 (建議尺寸: 300x300) -->
+                <div class="single-item" onclick="zoomImage(this)">
+                    <img src="images/包裝設計_包裝8.jpg" alt="包裝單品 8">
+                     </div>
+               <!-- 【圖片鏈結 5】包裝單品 9 (建議尺寸: 300x300) -->
+                <div class="single-item" onclick="zoomImage(this)">
+                    <img src="images/包裝設計_包裝9.jpg" alt="包裝單品 9">
+                     </div>
+               <!-- 【圖片鏈結 5】包裝單品 10 (建議尺寸: 300x300) -->
+                <div class="single-item" onclick="zoomImage(this)">
+                    <img src="images/包裝設計_包裝10.jpg" alt="包裝單品 10">
+                     </div>
+               <!-- 【圖片鏈結 5】包裝單品 11 (建議尺寸: 300x300) -->
+                <div class="single-item" onclick="zoomImage(this)">
+                    <img src="images/包裝設計_包裝11.jpg" alt="包裝單品 11">
+                     </div>
+               <!-- 【圖片鏈結 5】包裝單品 12 (建議尺寸: 300x300) -->
+                <div class="single-item" onclick="zoomImage(this)">
+                    <img src="images/包裝設計_包裝12.jpg" alt="包裝單品 12">
+                     </div>
+               <!-- 【圖片鏈結 5】包裝單品 13 (建議尺寸: 300x300) -->
+                <div class="single-item" onclick="zoomImage(this)">
+                    <img src="images/包裝設計_包裝13.jpg" alt="包裝單品 13">
+                     </div>
+               <!-- 【圖片鏈結 5】包裝單品 14 (建議尺寸: 300x300) -->
+                <div class="single-item" onclick="zoomImage(this)">
+                    <img src="images/包裝設計_包裝14.jpg" alt="包裝單品 14">
+                     </div>
+               <!-- 【圖片鏈結 5】包裝單品 15 (建議尺寸: 300x300) -->
+                <div class="single-item" onclick="zoomImage(this)">
+                    <img src="images/包裝設計_包裝15.jpg" alt="包裝單品 15">
+                     </div>
+               <!-- 【圖片鏈結 5】包裝單品 16 (建議尺寸: 300x300) -->
+                <div class="single-item" onclick="zoomImage(this)">
+                    <img src="images/包裝設計_包裝16.jpg" alt="包裝單品 16">
+                     </div>
+               <!-- 【圖片鏈結 5】包裝單品 17 (建議尺寸: 300x300) -->
+                <div class="single-item" onclick="zoomImage(this)">
+                    <img src="images/包裝設計_包裝17.jpg" alt="包裝單品 17">
+                     </div>
+               <!-- 【圖片鏈結 5】包裝單品 18 (建議尺寸: 300x300) -->
+                <div class="single-item" onclick="zoomImage(this)">
+                    <img src="images/包裝設計_包裝18.jpg" alt="包裝單品 18">
+             </div>
+            </div>
+        </div>
+
+        <!-- ==================================================================================== -->
+        <!-- 分類 2：平面設計 -->
+        <!-- ==================================================================================== -->
+        <div id="cat-graphic" class="category-content">
+            <!-- 【圖片鏈結 6】平面設計 - 橫式大合圖 (建議尺寸: 1000x600) -->
+            <div class="banner-item" onclick="zoomImage(this)">
+                <img src="images/平面大合圖.jpg"alt="平面大合圖">
+            </div>
+
+            <div class="category-header">
+                <h3>單品展示</h3>
+            </div>
+            <div class="single-grid">
+                <!-- 【圖片鏈結 7】平面單品 1 (建議尺寸: 300x300) -->
+                <div class="single-item" onclick="zoomImage(this)">
+                    <img src="images/平面設計_平面1.jpg" alt="平面單品 1">
+                </div>
+                <!-- 【圖片鏈結 8】平面單品 2 (建議尺寸: 300x300) -->
+                <div class="single-item" onclick="zoomImage(this)">
+                    <img src="images/平面設計_平面2.jpg" alt="平面單品 2">
+                    </div>
+                <!-- 【圖片鏈結 9】平面單品 3 (建議尺寸: 300x300) -->
+                <div class="single-item" onclick="zoomImage(this)">
+                    <img src="images/平面設計_平面3.jpg" alt="平面單品 3">
+                    </div>
+                <!-- 【圖片鏈結 10】平面單品 4 (建議尺寸: 300x300) -->
+                <div class="single-item" onclick="zoomImage(this)">
+                    <img src="images/平面設計_平面4.jpg" alt="平面單品 4">
+                    </div>
+                <!-- 【圖片鏈結 11】平面單品 5 (建議尺寸: 300x300) -->
+                <div class="single-item" onclick="zoomImage(this)">
+                    <img src="images/平面設計_平面5.jpg" alt="平面單品 5">
+                    </div>
+                <!-- 【圖片鏈結 12】平面單品 6 (建議尺寸: 300x300) -->
+                <div class="single-item" onclick="zoomImage(this)">
+                    <img src="images/平面設計_平面6.jpg" alt="平面單品 6">
+                    </div>
+                <!-- 【圖片鏈結 13】平面單品 7 (建議尺寸: 300x300) -->
+                <div class="single-item" onclick="zoomImage(this)">
+                    <img src="images/平面設計_平面7.jpg" alt="平面單品 7">
+                    </div>
+                <!-- 【圖片鏈結 14】平面單品 8 (建議尺寸: 300x300) -->
+                <div class="single-item" onclick="zoomImage(this)">
+                    <img src="images/平面設計_平面8.jpg" alt="平面單品 8">
+                    </div>
+                <!-- 【圖片鏈結 15】平面單品 9 (建議尺寸: 300x300) -->
+                <div class="single-item" onclick="zoomImage(this)">
+                    <img src="images/平面設計_平面9.jpg" alt="平面單品 9">
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================================================================================== -->
+        <!-- 分類 3：展板設計 -->
+        <!-- ==================================================================================== -->
+        <div id="cat-exhibition" class="category-content">
+            <!-- 【圖片鏈結 9】展板設計 - 橫式大合圖 (建議尺寸: 1000x600) -->
+            <div class="banner-item" onclick="zoomImage(this)">
+                <img src="images/921image.jpg" alt="展板大合圖">
+            </div>
+
+            <div class="category-header">
+                <h3>單品展示</h3>
+            </div>
+            <div class="single-grid">
+                <!-- 【圖片鏈結 10】展板單品 1 (建議尺寸: 300x300) -->
+                <div class="single-item" onclick="zoomImage(this)">
+                    <img src="images/921image1.jpg" alt="展板單品 1">
+                </div>
+                <!-- 【圖片鏈結 11】展板單品 2 (建議尺寸: 300x300) -->
+                <div class="single-item" onclick="zoomImage(this)">
+                    <img src="images/921image2.jpg" alt="展板單品 2">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 點擊放大查看器 Lightbox 彈窗 -->
+    <div id="lightbox" class="lightbox-modal" onclick="closeZoom()">
+        <img id="lightbox-img" src="" alt="放大檢視">
+    </div>
+
+    <!-- 聯絡方式與 QR Code -->
+    <section id="contact">
+        <h2 class="section-title">聯絡方式</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <p>若您對我的作品感興趣，或有轉職面試、專案合作需求，歡迎透過以下方式與我聯繫：</p>
+                <p><strong>Email：</strong> huichun0120@gmail.com</p>
+                <p><strong>Phone：</strong> 0963-120-683</p>
+                <p><strong>Location：</strong> 台灣，台中市</p>
+            </div>
+            
+            <div class="qr-code-box">
+                <!-- =================================================== -->
+                <!-- 【圖片鏈結 12】LINE / 名片 QR Code (建議尺寸: 150x150) -->
+                <!-- =================================================== -->
+                <img src="https://via.placeholder.com/150/1A1A1A/FFFFFF?text=QR+Code" alt="QR Code">
+                <p style="font-size: 0.8rem; color: var(--text-sub);">掃描加入 LINE 聯繫</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- JavaScript：處理分類切換與圖片 150% 點擊放大 -->
+    <script>
+        // 切換作品分類
+        function switchCategory(catName, btnElement) {
+            let buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
+
+            let contents = document.querySelectorAll('.category-content');
+            contents.forEach(content => content.classList.remove('active'));
+            document.getElementById('cat-' + catName).classList.add('active');
+        }
+
+        // 點擊圖片放大 120%
+        function zoomImage(element) {
+            var img = element.querySelector('img');
+            var lightbox = document.getElementById('lightbox');
+            var lightboxImg = document.getElementById('lightbox-img');
+            
+            if (img && lightbox && lightboxImg) {
+                lightboxImg.src = img.src;
+                lightbox.style.display = 'flex';
+            }
+        }
+
+        // 關閉放大顯示
+        function closeZoom() {
+            document.getElementById('lightbox').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
